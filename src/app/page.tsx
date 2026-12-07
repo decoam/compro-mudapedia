@@ -1,16 +1,18 @@
 import React from "react";
 import { Navbar } from "@/components/Navbar";
-import { ServicesSection } from "@/components/ServicesSection";
 import { PricingExplorer } from "@/components/PricingExplorer";
 import { TeamSection } from "@/components/TeamSection";
+import { FaqSection } from "@/components/FaqSection";
 import { GallerySection } from "@/components/GallerySection";
 import { Footer } from "@/components/Footer";
+import { Reveal } from "@/components/Reveal";
 import {
   ABOUT_VISION_MISSION,
-  HERO_STATS,
+  COMPANY_INFO,
+  HERO,
+  NETWORK_PRICING,
   PARTNERS,
   WHATSAPP_URL,
-  WHY_CHOOSE_US,
 } from "@/data/mudapedia";
 
 export default function HomePage() {
@@ -19,76 +21,122 @@ export default function HomePage() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* Hero Section: Asymmetric 7/5 Editorial Split */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24 lg:pt-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
-                PT Mudapedia Digital Indonesia / Banyuwangi
-              </p>
+        <section className="relative isolate overflow-hidden border-b border-[#1F2D40]">
+          <img
+            src={HERO.image}
+            alt=""
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover opacity-30"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#070B11]/70 via-[#070B11]/85 to-[#070B11]"
+          />
 
-              <h1 className="font-display mt-4 text-3xl font-extrabold leading-[1.12] text-[#F3F6FA] sm:text-5xl lg:text-[3.25rem]">
-                Kecepatan dalam Industri Web3, Blockchain, dan Kripto.
-              </h1>
+          <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 lg:pb-24 lg:pt-24">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7">
+                <Reveal>
+                  <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
+                    {HERO.eyebrow}
+                  </p>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B4C0D0] sm:text-lg">
-                Solusi terukur untuk peluncuran token, pengembangan smart contract, penyusunan
-                tokenomics, hingga kesiapan ekosistem digital di lima jaringan blockchain utama.
-              </p>
+                  <h1 className="font-display mt-4 text-3xl font-extrabold leading-[1.12] text-[#F3F6FA] sm:text-5xl lg:text-[3.25rem]">
+                    {HERO.title}
+                  </h1>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#paket"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#22D3EE] px-6 py-3 text-sm font-bold text-[#041018] transition-colors hover:bg-[#67E8F9] active:bg-[#06B6D4]"
-                >
-                  Pilih Paket Jaringan
-                </a>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#557091] bg-[#0D141F] px-6 py-3 text-sm font-semibold text-[#F3F6FA] transition-colors hover:border-[#22D3EE] hover:bg-[#131D2B]"
-                >
-                  Konsultasi WhatsApp
-                </a>
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B4C0D0] sm:text-lg">
+                    {HERO.description}
+                  </p>
+
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                      href="#harga"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#22D3EE] px-6 py-3 text-sm font-bold text-[#041018] transition-colors hover:bg-[#67E8F9] active:bg-[#06B6D4]"
+                    >
+                      Pilih Paket Jaringan
+                    </a>
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#557091] bg-[#0D141F] px-6 py-3 text-sm font-semibold text-[#F3F6FA] transition-colors hover:border-[#22D3EE] hover:bg-[#131D2B]"
+                    >
+                      Konsultasi WhatsApp
+                    </a>
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    <a
+                      href={COMPANY_INFO.phoneHref}
+                      className="font-mono-tech text-[#B4C0D0] underline-offset-4 hover:text-[#22D3EE] hover:underline"
+                    >
+                      {COMPANY_INFO.phoneDisplay}
+                    </a>
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="break-all font-mono-tech text-[#B4C0D0] underline-offset-4 hover:text-[#22D3EE] hover:underline"
+                    >
+                      {COMPANY_INFO.email}
+                    </a>
+                  </div>
+                </Reveal>
               </div>
 
-              <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#1F2D40] pt-6 sm:gap-6">
-                {HERO_STATS.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-[#8B9BB0] sm:text-xs">
-                      {stat.label}
-                    </dt>
-                    <dd className="font-display mt-1 text-2xl font-extrabold text-[#F3F6FA] sm:text-3xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+              <div className="lg:col-span-5">
+                <Reveal delay={0.1}>
+                  <div className="rounded-xl border border-[#1F2D40] bg-[#0D141F]/85 p-5 backdrop-blur-sm">
+                    <div className="flex items-center gap-3 border-b border-[#1F2D40] pb-4">
+                      <img
+                        src="/site/logo.png"
+                        alt="Logo Mudapedia Digital Indonesia"
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 object-contain"
+                      />
+                      <div>
+                        <p className="font-display text-sm font-extrabold text-[#F3F6FA]">
+                          {COMPANY_INFO.legalName}
+                        </p>
+                        <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#8B9BB0]">
+                          Banyuwangi, Jawa Timur
+                        </p>
+                      </div>
+                    </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-xl border border-[#1F2D40] bg-[#0D141F] p-2">
-                <img
-                  src="/hero-architecture.svg"
-                  width={540}
-                  height={460}
-                  fetchPriority="high"
-                  alt="Skema arsitektur peluncuran Web3 Mudapedia meliputi smart contract, likuiditas, situs web proyek, dan lima jaringan blockchain"
-                  className="h-auto w-full rounded-lg"
-                />
+                    <p className="font-mono-tech mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#8B9BB0]">
+                      Jaringan Layanan
+                    </p>
+                    <ul className="mt-3 divide-y divide-[#1F2D40]">
+                      {NETWORK_PRICING.map((network, index) => (
+                        <li
+                          key={network.id}
+                          className="flex items-center justify-between gap-3 py-2.5"
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="font-mono-tech text-[10px] text-[#8B9BB0]">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span className="font-mono-tech text-sm font-semibold text-[#F3F6FA]">
+                              {network.label}
+                            </span>
+                          </span>
+                          <span className="font-mono-tech text-xs text-[#22D3EE]">Token Launch</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Partner Strip */}
-        <section
-          aria-label="Mitra Ekosistem"
-          className="border-y border-[#1F2D40] bg-[#0D141F]"
-        >
+        <section aria-label="Mitra Ekosistem" className="border-b border-[#1F2D40] bg-[#0D141F]">
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#8B9BB0]">
                 Mitra Ekosistem
               </p>
@@ -98,29 +146,31 @@ export default function HomePage() {
                     key={partner.id}
                     className="flex items-center gap-3 rounded-lg border border-[#1F2D40] bg-[#070B11] px-3.5 py-3"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#557091] bg-[#131D2B] font-mono-tech text-[10px] font-bold text-[#22D3EE]"
-                    >
-                      {partner.code}
-                    </span>
+                    <img
+                      src={partner.logo}
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 shrink-0 rounded-md object-contain"
+                    />
                     <span className="text-xs font-semibold leading-snug text-[#F3F6FA]">
                       {partner.name}
                     </span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* Tentang Kami & Keunggulan */}
-        <section id="tentang" className="bg-[#070B11]">
+        <PricingExplorer />
+
+        <section id="tentang" className="border-t border-[#1F2D40] bg-[#070B11]">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-5">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+              <Reveal className="lg:col-span-5">
                 <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
-                  01 // Tentang Kami
+                  02 // Tentang Kami
                 </p>
                 <h2 className="font-display mt-3 text-3xl font-extrabold text-[#F3F6FA] sm:text-4xl">
                   Tentang PT Mudapedia Digital Indonesia
@@ -129,7 +179,7 @@ export default function HomePage() {
                 <div className="mt-8 space-y-6">
                   <div className="border-l-2 border-[#22D3EE] pl-4">
                     <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
-                      Visi Utama
+                      Visi
                     </h3>
                     <p className="mt-2 text-base leading-relaxed text-[#F3F6FA]">
                       {ABOUT_VISION_MISSION.vision}
@@ -138,50 +188,33 @@ export default function HomePage() {
 
                   <div className="border-l-2 border-[#557091] pl-4">
                     <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#8B9BB0]">
-                      Misi Strategis
+                      Misi
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#B4C0D0]">
                       {ABOUT_VISION_MISSION.mission}
                     </p>
                   </div>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="lg:col-span-7">
-                <div className="rounded-xl border border-[#1F2D40] bg-[#0D141F] p-6 sm:p-8">
-                  <h3 className="font-display text-2xl font-bold text-[#F3F6FA]">
-                    Kenapa Memilih Mudapedia?
-                  </h3>
-                  <p className="mt-2 text-sm text-[#B4C0D0]">
-                    Empat fondasi pengerjaan untuk menjaga kesiapan teknologi, keamanan kontrak,
-                    dan kecepatan rilis proyek Anda.
-                  </p>
-
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    {WHY_CHOOSE_US.map((item) => (
-                      <div
-                        key={item.index}
-                        className="rounded-lg border border-[#1F2D40] bg-[#070B11] p-5"
-                      >
-                        <span className="font-mono-tech text-xs font-semibold text-[#22D3EE]">
-                          {item.index}
-                        </span>
-                        <h4 className="mt-2 text-base font-bold text-[#F3F6FA]">{item.title}</h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#B4C0D0]">
-                          {item.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+              <Reveal className="lg:col-span-7" delay={0.1}>
+                <div className="rounded-xl border border-[#1F2D40] bg-[#0D141F] p-2">
+                  <img
+                    src={ABOUT_VISION_MISSION.image}
+                    alt="Gedung dan tim PT Mudapedia Digital Indonesia"
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full rounded-lg object-cover"
+                  />
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        <ServicesSection />
-        <PricingExplorer />
         <TeamSection />
+        <FaqSection />
         <GallerySection />
       </main>
 

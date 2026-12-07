@@ -10,6 +10,7 @@ import {
   PackageTier,
 } from "@/data/mudapedia";
 import { useHorizontalPin } from "@/hooks/useHorizontalPin";
+import { Reveal } from "@/components/Reveal";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -32,13 +33,7 @@ function TierCard({
   onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   return (
-    <article
-      className={`flex h-full flex-col justify-between rounded-xl border p-6 transition-colors ${
-        tier.highlighted
-          ? "border-[#22D3EE]/70 bg-[#131D2B]"
-          : "border-[#1F2D40] bg-[#070B11]"
-      }`}
-    >
+    <article className="flex h-full flex-col justify-between rounded-xl border border-[#1F2D40] bg-[#070B11] p-5">
       <div>
         <div className="flex items-center justify-between gap-2">
           <h3 className="font-display text-xl font-bold text-[#F3F6FA]">{tier.tierName}</h3>
@@ -66,13 +61,9 @@ function TierCard({
         <button
           type="button"
           onClick={(e) => onOpen(e.currentTarget)}
-          className={`min-h-[44px] w-full rounded-lg px-4 py-2.5 text-sm font-bold transition-colors ${
-            tier.highlighted
-              ? "bg-[#22D3EE] text-[#041018] hover:bg-[#67E8F9] active:bg-[#06B6D4]"
-              : "border border-[#557091] bg-[#0D141F] text-[#F3F6FA] hover:border-[#22D3EE] hover:bg-[#131D2B]"
-          }`}
+          className="min-h-[44px] w-full rounded-lg bg-[#22D3EE] px-4 py-2.5 text-sm font-bold text-[#041018] transition-colors hover:bg-[#67E8F9] active:bg-[#06B6D4]"
         >
-          Beli Paket &amp; Lihat Detail
+          Beli Paket
         </button>
       </div>
     </article>
@@ -130,19 +121,19 @@ export function PricingExplorer() {
   };
 
   return (
-    <section id="paket" className="border-t border-[#1F2D40] bg-[#070B11]">
+    <section id="harga" className="border-t border-[#1F2D40] bg-[#070B11]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
-              05 // Paket Layanan Multi-Jaringan
+              05 // Harga
             </p>
             <h2 className="font-display mt-3 text-3xl font-extrabold text-[#F3F6FA] sm:text-4xl">
-              Paket Layanan Mudapedia
+              Buat Token Baru
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#B4C0D0]">
-              Lima jaringan blockchain, satu jalur perbandingan. Pilih jaringan untuk melihat
-              spesifikasi paket sebelum memesan.
+              Pilih jaringan blockchain untuk melihat spesifikasi paket dan membuka rincian fitur
+              lengkap sebelum memesan.
             </p>
           </div>
 
@@ -171,21 +162,15 @@ export function PricingExplorer() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:hidden">
         <div className="rounded-xl border border-[#1F2D40] bg-[#0D141F] p-5 sm:p-6">
           <div className="border-b border-[#1F2D40] pb-5">
-            <div className="flex items-center gap-3">
-              <span className="font-display text-xl font-extrabold text-[#F3F6FA]">
-                Jaringan {mobileCurrent.label}
-              </span>
-              <span className="rounded-md border border-[#557091] bg-[#131D2B] px-2.5 py-0.5 font-mono-tech text-xs font-semibold text-[#22D3EE]">
-                {mobileCurrent.standard}
-              </span>
-            </div>
-            <p className="mt-1.5 text-sm text-[#B4C0D0]">{mobileCurrent.description}</p>
+            <span className="font-display text-xl font-extrabold text-[#F3F6FA]">
+              Jaringan {mobileCurrent.label}
+            </span>
           </div>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -226,21 +211,13 @@ export function PricingExplorer() {
                 className="w-[76vw] max-w-[900px] shrink-0 snap-center"
               >
                 <div className="rounded-xl border border-[#1F2D40] bg-[#0D141F] p-6">
-                  <div className="flex flex-col justify-between gap-3 border-b border-[#1F2D40] pb-5 sm:flex-row sm:items-center">
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono-tech text-xs font-semibold text-[#22D3EE]">
-                          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                        </span>
-                        <span className="font-display text-xl font-extrabold text-[#F3F6FA]">
-                          Jaringan {network.label}
-                        </span>
-                        <span className="rounded-md border border-[#557091] bg-[#131D2B] px-2.5 py-0.5 font-mono-tech text-xs font-semibold text-[#22D3EE]">
-                          {network.standard}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-sm text-[#B4C0D0]">{network.description}</p>
-                    </div>
+                  <div className="flex items-center gap-3 border-b border-[#1F2D40] pb-5">
+                    <span className="font-mono-tech text-xs font-semibold text-[#22D3EE]">
+                      {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                    </span>
+                    <span className="font-display text-xl font-extrabold text-[#F3F6FA]">
+                      Jaringan {network.label}
+                    </span>
                   </div>
 
                   <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -312,7 +289,7 @@ export function PricingExplorer() {
             <div className="flex items-start justify-between gap-4 border-b border-[#1F2D40] pb-4">
               <div>
                 <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
-                  {activePackage.network.label} ({activePackage.network.standard})
+                  Jaringan {activePackage.network.label}
                 </span>
                 <h3
                   id="modal-package-title"

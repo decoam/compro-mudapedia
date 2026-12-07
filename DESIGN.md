@@ -35,4 +35,5 @@ Reading this as: Web3 & blockchain agency company profile for Indonesian crypto 
 - **Glassmorphism**: Navbar only (`backdrop-blur-md`).
 - **Shadow**: Modals and mobile drawer only; sections sit grounded on 1px structural borders.
 - **Glow**: None on static cards/badges; crisp `2px solid #22D3EE` focus-visible ring for keyboard navigation.
-- **Motion**: Purposeful transitions on tabs, accordions, modals, and two pinned horizontal tracks (Galeri, Paket Jaringan) that turn long card sets into a guided, spatial sequence. Pin is desktop-only (`hover` + fine pointer, `>=1024px`); touch devices use native scroll-snap. All motion stops under `prefers-reduced-motion: reduce`. Zero endless loops.
+- **Motion**: Purposeful transitions on tabs, accordions, modals, and two pinned horizontal tracks (Galeri, Harga) that turn long card sets into a guided, spatial sequence. Scroll reveals fade/slide section content in and out; the intro loading screen uses one short progress sweep, never a loop. Pin is desktop-only (`hover` + fine pointer, `>=1024px`); touch devices use native scroll-snap. All motion stops under `prefers-reduced-motion: reduce`. Zero endless loops.
+- **Assets**: Logo, hero background, building, partner marks, team portraits, and gallery images are self-hosted from the official Mudapedia site under `public/site/`.

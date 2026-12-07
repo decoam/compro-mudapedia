@@ -1,31 +1,5 @@
 import React from "react";
 
-export function MudapediaMark({ className = "w-8 h-8" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 40 32"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M4 25L12.5 7.5C13.6 5.3 16.7 5.3 17.8 7.5L22 16"
-        stroke="#22D3EE"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M17.5 25L23.5 12.5C24.6 10.3 27.7 10.3 28.8 12.5L36 25"
-        stroke="#A78BFA"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function CheckIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">

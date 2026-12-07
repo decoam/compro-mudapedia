@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { COMPANY_INFO, WHATSAPP_URL } from "@/data/mudapedia";
-import { MudapediaMark } from "@/components/Icons";
 
 export function Footer() {
   return (
@@ -10,7 +9,13 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <MudapediaMark className="h-7 w-9 shrink-0" />
+              <img
+                src="/site/logo.png"
+                alt=""
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain"
+              />
               <span className="font-display text-lg font-extrabold text-[#F3F6FA]">
                 {COMPANY_INFO.legalName}
               </span>
@@ -84,18 +89,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#layanan"
+                  href="/#harga"
                   className="inline-flex min-h-[36px] items-center text-[#B4C0D0] transition-colors hover:text-[#22D3EE]"
                 >
-                  Layanan &amp; Fondasi
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#paket"
-                  className="inline-flex min-h-[36px] items-center text-[#B4C0D0] transition-colors hover:text-[#22D3EE]"
-                >
-                  Paket Layanan Jaringan
+                  Harga
                 </Link>
               </li>
               <li>
@@ -108,10 +105,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/alumni"
+                  href="/#galeri"
                   className="inline-flex min-h-[36px] items-center text-[#B4C0D0] transition-colors hover:text-[#22D3EE]"
                 >
-                  Direktori Alumni
+                  Galeri
                 </Link>
               </li>
               <li>
@@ -132,15 +129,24 @@ export function Footer() {
           <p className="text-xs text-[#8B9BB0]">
             &copy; 2026 {COMPANY_INFO.legalName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
-              href="https://instagram.com/mudapediadigital"
+              href={COMPANY_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Mudapedia"
               className="inline-flex min-h-[44px] items-center rounded-lg border border-[#557091] bg-[#0D141F] px-3 py-2 font-mono-tech text-xs font-semibold text-[#B4C0D0] transition-colors hover:border-[#22D3EE] hover:text-[#F3F6FA]"
             >
-              IG @mudapediadigital
+              IG {COMPANY_INFO.instagramHandle}
+            </a>
+            <a
+              href={COMPANY_INFO.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Mudapedia"
+              className="inline-flex min-h-[44px] items-center rounded-lg border border-[#557091] bg-[#0D141F] px-3 py-2 font-mono-tech text-xs font-semibold text-[#B4C0D0] transition-colors hover:border-[#22D3EE] hover:text-[#F3F6FA]"
+            >
+              LinkedIn
             </a>
             <a
               href={WHATSAPP_URL}

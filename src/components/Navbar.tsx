@@ -3,15 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { COMPANY_INFO, WHATSAPP_URL } from "@/data/mudapedia";
-import { CloseIcon, MenuIcon, MudapediaMark } from "@/components/Icons";
+import { CloseIcon, MenuIcon } from "@/components/Icons";
 
 const NAV_LINKS = [
   { label: "Tentang Kami", href: "/#tentang" },
-  { label: "Layanan", href: "/#layanan" },
-  { label: "Paket Jaringan", href: "/#paket" },
+  { label: "Harga", href: "/#harga" },
   { label: "Tim Kami", href: "/#tim" },
   { label: "Galeri", href: "/#galeri" },
-  { label: "Kontak", href: "/#kontak" },
 ];
 
 export function Navbar() {
@@ -44,7 +42,13 @@ export function Navbar() {
           href="/"
           className="flex min-h-[44px] items-center gap-2.5 rounded-lg px-1 text-[#F3F6FA] transition-colors hover:text-[#22D3EE]"
         >
-          <MudapediaMark className="h-7 w-9 shrink-0" />
+          <img
+            src="/site/logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-8 w-8 shrink-0 object-contain"
+          />
           <div className="flex flex-col leading-none">
             <span className="font-display text-base font-extrabold tracking-tight">
               {COMPANY_INFO.brand}
@@ -137,13 +141,6 @@ export function Navbar() {
                     {item.label}
                   </Link>
                 ))}
-                <Link
-                  href="/alumni"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium text-[#22D3EE] transition-colors hover:bg-[#131D2B]"
-                >
-                  Halaman Alumni
-                </Link>
               </nav>
             </div>
 

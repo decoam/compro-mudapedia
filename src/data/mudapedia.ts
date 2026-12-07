@@ -13,8 +13,6 @@ export interface PackageTier {
 export interface NetworkPricing {
   id: NetworkId;
   label: string;
-  standard: string;
-  description: string;
   tiers: PackageTier[];
 }
 
@@ -24,176 +22,86 @@ export interface TeamMember {
   initial: string;
   role: string;
   category: "TEAM" | "MAGANG";
-  instagram: string;
-  linkedin: string;
-}
-
-export interface AlumniMember {
-  id: string;
-  name: string;
-  initials: string;
-  cohort: "Angkatan 2025" | "Angkatan 2026";
-  formerRole: string;
-  currentRole: string;
+  image: string;
   instagram: string;
   linkedin: string;
 }
 
 export interface GalleryItem {
   id: string;
-  category: "KEGIATAN" | "INSTAGRAM";
   title: string;
-  summary: string;
-  detail: string;
-  tag: string;
-  mediaLabel: string;
+  image: string;
+  href: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer?: string;
+  points?: string[];
+}
+
+export interface Partner {
+  id: string;
+  name: string;
+  logo: string;
 }
 
 export const WHATSAPP_NUMBER = "6285119836002";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const COMPANY_INFO = {
-  brand: "MUDAPEDIA",
+  brand: "Mudapedia",
   legalName: "PT Mudapedia Digital Indonesia",
-  tagline: "Membangun infrastruktur Web3 dan solusi digital yang terukur untuk pertumbuhan bisnis Anda.",
+  tagline: "Mari ciptakan obsesi baru dengan diri kita!",
   hoursDays: "Senin - Jum'at",
   hoursTime: "08.00 - 16.00 WIB",
   phoneDisplay: "0851-1983-6002",
-  phoneHref: "tel:085119836002",
+  phoneHref: "tel:+6285119836002",
   email: "mudapediadigitalindonesia@gmail.com",
   addressLines: [
     "Perum Gedong Blok. D No.5",
     "Kertosari, Kec. Banyuwangi, Kabupaten Banyuwangi, Jawa Timur 68418",
   ],
+  instagramHandle: "@mudapedia_id",
+  instagramUrl: "https://instagram.com/mudapedia_id",
+  linkedinUrl: "https://linkedin.com/company/mudapedia-digital-indonesia",
 };
 
-export const HERO_STATS = [
-  { value: "150+", label: "Total Proyek" },
-  { value: "99%", label: "Rate Kepuasan" },
-  { value: "48M+", label: "Volume Transaksi" },
-];
+export const HERO = {
+  eyebrow: "PT Mudapedia Digital Indonesia / Banyuwangi",
+  title: "Kecepatan dalam Industri Web3, Blockchain, dan Kripto.",
+  description:
+    "Kami adalah perusahaan rintisan yang berada di jantung Web3, blockchain, dan kripto, tempat teknologi dan kreativitas berpadu. Tim kami membangun solusi inovatif yang membantu bisnis berkembang di dunia desentralisasi.",
+  image: "/site/hero-background.png",
+};
 
-export const PARTNERS = [
-  { id: "blockchain", name: "Digital Blockchain Indonesia", code: "DBI" },
-  { id: "pavo", name: "Official Pavo", code: "PAVO" },
-  { id: "nagapara", name: "Nagapara", code: "NGP" },
-  { id: "gaswin", name: "Gaswin Artha Suar", code: "GAS" },
+export const PARTNERS: Partner[] = [
+  { id: "blockchain", name: "Digital Blockchain Indonesia", logo: "/site/partners/blockchain.png" },
+  { id: "pavo", name: "Official Pavo", logo: "/site/partners/pavo.png" },
+  { id: "nagapara", name: "Nagapara", logo: "/site/partners/nagapara.png" },
+  { id: "gaswin", name: "Gaswin Artha Suar", logo: "/site/partners/gaswin.png" },
 ];
 
 export const ABOUT_VISION_MISSION = {
+  image: "/site/building.png",
   vision:
     "Kami menjadi Perusahaan Digital Agency yang terdepan dalam membantu para pebisnis mengembangkan usahanya.",
   mission:
     "Memahami bahwa era digital telah membuka pintu menuju peluang yang tak terbatas, dan kami hadir sebagai solusi yang cerdas dan terpercaya untuk membantu Anda mengembangkan bisnis dalam dunia yang terus berubah. Sebagai perusahaan inovatif, kami menawarkan rangkaian layanan yang dirancang khusus untuk memenuhi kebutuhan bisnis modern.",
 };
 
-export const WHY_CHOOSE_US = [
-  {
-    index: "01",
-    title: "Teknologi Terdepan",
-    description: "Arsitektur Blockchain & Web3 mutakhir.",
-  },
-  {
-    index: "02",
-    title: "Aman & Terpercaya",
-    description: "Sistem keamanan berlapis smart contract.",
-  },
-  {
-    index: "03",
-    title: "Performa Optimal",
-    description: "Infrastruktur server berkecepatan tinggi.",
-  },
-  {
-    index: "04",
-    title: "Solusi Kustom",
-    description: "Disesuaikan dengan skala spesifik proyek.",
-  },
-];
-
-export const ECOSYSTEM_PACKAGES = [
-  {
-    id: "starter-web3",
-    title: "Paket Starter Web3",
-    accent: "cyan" as const,
-    description:
-      "Cocok untuk peluncuran awal token dan MVP dengan alur deployment yang jelas serta terverifikasi.",
-    points: [
-      "Smart contract token (Solana/EVM) + uji testnet & verifikasi explorer",
-      "Setup pool likuiditas awal & struktur dasar tokenomics",
-      "Landing page proyek + handover penuh source code & dokumentasi",
-    ],
-  },
-  {
-    id: "enterprise-full",
-    title: "Paket Enterprise Full-Suite",
-    accent: "indigo" as const,
-    description:
-      "Untuk proyek berskala penuh yang membutuhkan kesiapan dokumen teknis, keamanan kontrak, dan ekspansi komunitas.",
-    points: [
-      "Penyusunan whitepaper teknis & arsitektur tokenomics/vesting",
-      "Koordinasi security review / audit smart contract & kesiapan launch",
-      "Kampanye media komunitas global + post-launch technical support",
-    ],
-  },
-];
-
-export const ENGINEERING_FOUNDATIONS = [
-  {
-    index: "STD-01",
-    title: "Sistem Terdistribusi",
-    description:
-      "Arsitektur modular yang dirancang agar tetap stabil saat beban trafik meningkat.",
-  },
-  {
-    index: "STD-02",
-    title: "Keamanan & Audit",
-    description:
-      "Evaluasi celah dan pengendalian akses berlapis sebelum sistem digunakan produksi.",
-  },
-  {
-    index: "STD-03",
-    title: "Kesiapan Skalabilitas",
-    description:
-      "Struktur siap dikembangkan mengikuti pertumbuhan fitur dan kebutuhan bisnis.",
-  },
-];
-
-export const SERVICES_ASSISTANCE = [
-  {
-    index: "01",
-    title: "Pengembangan Produk & Web3",
-    description:
-      "Pembuatan aplikasi web, platform digital, dan solusi Web3 yang fungsional sesuai kebutuhan operasional klien.",
-  },
-  {
-    index: "02",
-    title: "Integrasi & Smart Contract",
-    description:
-      "Implementasi kontrak pintar, koneksi dompet digital, serta integrasi sistem agar alur transaksi berjalan lancar.",
-  },
-  {
-    index: "03",
-    title: "Konsultasi & Pendampingan Proyek",
-    description:
-      "Diskusi teknis, penyusunan alur rilis, dan dukungan lanjutan mulai dari tahap perancangan hingga peluncuran.",
-  },
-];
-
 export const NETWORK_PRICING: NetworkPricing[] = [
   {
     id: "SOLANA",
     label: "SOLANA",
-    standard: "SPL Token",
-    description:
-      "Peluncuran token berkecepatan tinggi di ekosistem Solana dengan biaya transaksi rendah dan listing bursa mitra.",
     tiers: [
       {
         id: "solana-dasar",
         tierName: "Paket Dasar",
         price: "Rp 35.500.000",
         period: "/proyek",
-        summary:
-          "Pembuatan token Solana (1 juta supply), likuiditas awal, web + domain 1 thn, & listing.",
+        summary: "Fitur penting untuk membuat token dasar.",
         features: [
           "Pembuatan token di jaringan SOLANA",
           "Supply Koin 1 Juta",
@@ -210,9 +118,7 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Standar",
         price: "Rp 70.000.000",
         period: "/proyek",
-        highlighted: true,
-        summary:
-          "Pembuatan token Solana (5 juta supply), likuiditas Rp 1.500.000, Telegram 50 anggota, web + domain 1 thn, & 2 postingan promosi.",
+        summary: "Fitur penting untuk membuat token standar.",
         features: [
           "Pembuatan token di jaringan SOLANA",
           "Supply Koin 5 Juta",
@@ -230,8 +136,7 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Lanjutan",
         price: "Rp 120.000.000",
         period: "/proyek",
-        summary:
-          "Pembuatan token Solana (10 juta supply), likuiditas Rp 5.000.000, Telegram 100 anggota, web + domain 1 thn, & pencatatan eksklusif.",
+        summary: "Fitur penting untuk membuat token canggih.",
         features: [
           "Pembuatan token di jaringan SOLANA",
           "Supply Koin 10 Juta",
@@ -249,24 +154,22 @@ export const NETWORK_PRICING: NetworkPricing[] = [
   {
     id: "SUI",
     label: "SUI",
-    standard: "Move Object",
-    description:
-      "Implementasi token di jaringan SUI berbasis Move dengan kesiapan situs web, media sosial, dan listing NusaDex.",
     tiers: [
       {
         id: "sui-dasar",
         tierName: "Paket Dasar",
         price: "Rp 26.000.000",
         period: "/proyek",
-        summary:
-          "Token SUI (1 juta supply), likuiditas, X/Telegram/IG, web + domain, & buku manual.",
+        summary: "Fitur penting untuk membuat token dasar.",
         features: [
           "Pembuatan token di jaringan SUI",
           "Supply Koin 1 Juta",
-          "Tambahkan Likuiditas Awal",
-          "Media Sosial (X/Twitter, Telegram, Instagram)",
+          "Tambahkan Likuiditas Rp 500.000 USD",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Buku Manual & Dokumentasi",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
         ],
       },
       {
@@ -274,17 +177,17 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Standar",
         price: "Rp 35.000.000",
         period: "/proyek",
-        highlighted: true,
-        summary:
-          "Token SUI (5 juta supply), paket medsos lengkap, web + domain, & 3 postingan promosi.",
+        summary: "Fitur penting untuk membuat token standar.",
         features: [
           "Pembuatan token di jaringan SUI",
           "Supply Koin 5 Juta",
-          "Tambahkan Likuiditas Awal",
-          "Paket Media Sosial Lengkap (X/Twitter, Telegram, Instagram)",
+          "Tambahkan Likuiditas Rp 1.500.000 USD",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Buku Putih & Buku Manual",
-          "3 postingan promosi awal",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "3 postingan pertama untuk promosi",
         ],
       },
       {
@@ -292,15 +195,21 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Lanjutan",
         price: "Rp 80.000.000",
         period: "/proyek",
-        summary:
-          "Token SUI (10 juta supply), NusaDex, X terverifikasi, supply khusus, & 50 pemegang dompet.",
+        summary: "Fitur penting untuk membuat token canggih.",
         features: [
           "Pembuatan token di jaringan SUI",
-          "Supply Koin 10 Juta (opsi supply khusus)",
-          "Integrasi & Listing NusaDex",
-          "Akun X/Twitter Terverifikasi & Paket Medsos Lengkap",
+          "Supply Koin 10 Juta",
+          "Tambahkan Likuiditas Rp 2.000.000",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Distribusi awal 50 pemegang dompet",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "10 postingan pertama untuk promosi",
+          "Pencatatan eksklusif di NusaDex dan Bursa lainnya",
+          "Media Sosial X Terverifikasi",
+          "Permintaan Supply khusus",
+          "50 Pemegang Dompet",
         ],
       },
     ],
@@ -308,24 +217,22 @@ export const NETWORK_PRICING: NetworkPricing[] = [
   {
     id: "ETH",
     label: "ETH",
-    standard: "ERC-20",
-    description:
-      "Solusi peluncuran token Ethereum standar ERC-20 untuk proyek dengan kebutuhan likuiditas dan jangkauan ekosistem luas.",
     tiers: [
       {
         id: "eth-dasar",
         tierName: "Paket Dasar",
         price: "Rp 222.000.000",
         period: "/proyek",
-        summary:
-          "Token Ethereum (1 juta supply), likuiditas awal, medsos lengkap, web + domain, & listing.",
+        summary: "Fitur penting untuk membuat token dasar.",
         features: [
-          "Pembuatan token di jaringan ETH (ERC-20)",
+          "Pembuatan token di jaringan ETHEREUM",
           "Supply Koin 1 Juta",
-          "Tambahkan Likuiditas Awal",
-          "Paket Media Sosial Lengkap",
+          "Tambahkan Likuiditas Rp 3.000.000",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Listing Bursa Mitra",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
         ],
       },
       {
@@ -333,16 +240,17 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Standar",
         price: "Rp 650.000.000",
         period: "/proyek",
-        highlighted: true,
-        summary:
-          "Token Ethereum (5 juta supply), likuiditas Rp 10 juta, medsos lengkap, & 3 postingan promosi.",
+        summary: "Fitur penting untuk membuat token standar.",
         features: [
-          "Pembuatan token di jaringan ETH (ERC-20)",
+          "Pembuatan token di jaringan ETHEREUM",
           "Supply Koin 5 Juta",
           "Tambahkan Likuiditas Rp 10.000.000",
-          "Paket Media Sosial Lengkap",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "3 postingan promosi awal",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "3 postingan pertama untuk promosi",
         ],
       },
       {
@@ -350,15 +258,21 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Lanjutan",
         price: "Rp 1.300.000.000",
         period: "/proyek",
-        summary:
-          "Token Ethereum (10 juta supply), NusaDex, X terverifikasi, supply khusus, & 50 pemegang dompet.",
+        summary: "Fitur penting untuk membuat token canggih.",
         features: [
-          "Pembuatan token di jaringan ETH (ERC-20)",
-          "Supply Koin 10 Juta (opsi supply khusus)",
-          "Integrasi & Listing NusaDex",
-          "Akun X/Twitter Terverifikasi",
+          "Pembuatan token di jaringan ETHEREUM",
+          "Supply Koin 10 Juta",
+          "Tambahkan Likuiditas Rp 15.000.000 USD",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Distribusi awal 50 pemegang dompet",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "10 postingan pertama untuk promosi",
+          "Pencatatan eksklusif di NusaDex dan Bursa lainnya",
+          "Media Sosial X Terverifikasi",
+          "Permintaan Supply khusus",
+          "50 Pemegang Dompet",
         ],
       },
     ],
@@ -366,23 +280,22 @@ export const NETWORK_PRICING: NetworkPricing[] = [
   {
     id: "BNB",
     label: "BNB",
-    standard: "BEP-20",
-    description:
-      "Pengembangan token BNB Chain (BEP-20) dengan dukungan likuiditas terukur, dokumentasi teknis, dan kesiapan komunitas.",
     tiers: [
       {
         id: "bnb-dasar",
         tierName: "Paket Dasar",
         price: "Rp 80.000.000",
         period: "/proyek",
-        summary:
-          "Token BNB (1 juta supply), medsos lengkap, web + domain 1 thn, buku manual & putih.",
+        summary: "Fitur penting untuk membuat token dasar.",
         features: [
-          "Pembuatan token di jaringan BNB (BEP-20)",
+          "Pembuatan token di jaringan BNB",
           "Supply Koin 1 Juta",
-          "Paket Media Sosial Lengkap",
+          "Tambahkan Likuiditas Rp 2.000.000",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Buku Manual & Buku Putih",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
         ],
       },
       {
@@ -390,16 +303,17 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Standar",
         price: "Rp 160.000.000",
         period: "/proyek",
-        highlighted: true,
-        summary:
-          "Token BNB (5 juta supply), likuiditas Rp 5 juta, web + domain, & 3 postingan promosi.",
+        summary: "Fitur penting untuk membuat token standar.",
         features: [
-          "Pembuatan token di jaringan BNB (BEP-20)",
+          "Pembuatan token di jaringan BNB",
           "Supply Koin 5 Juta",
           "Tambahkan Likuiditas Rp 5.000.000",
-          "Paket Media Sosial Lengkap",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "3 postingan promosi awal",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "3 postingan pertama untuk promosi",
         ],
       },
       {
@@ -407,15 +321,21 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Lanjutan",
         price: "Rp 222.000.000",
         period: "/proyek",
-        summary:
-          "Token BNB (10 juta supply), likuiditas Rp 100 juta, NusaDex, X terverifikasi, & 50 holder.",
+        summary: "Fitur penting untuk membuat token canggih.",
         features: [
-          "Pembuatan token di jaringan BNB (BEP-20)",
+          "Pembuatan token di jaringan BNB",
           "Supply Koin 10 Juta",
           "Tambahkan Likuiditas Rp 100.000.000",
-          "Integrasi & Listing NusaDex",
-          "Akun X/Twitter Terverifikasi",
-          "Distribusi awal 50 holder",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
+          "Situs Web + Domain Gratis 1 Tahun",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "10 postingan pertama untuk promosi",
+          "Pencatatan eksklusif di NusaDex dan Bursa lainnya",
+          "Media Sosial X Terverifikasi",
+          "Permintaan Supply khusus",
+          "50 Pemegang Dompet",
         ],
       },
     ],
@@ -423,24 +343,22 @@ export const NETWORK_PRICING: NetworkPricing[] = [
   {
     id: "TRON",
     label: "TRON",
-    standard: "TRC-20",
-    description:
-      "Peluncuran token TRON (TRC-20) dengan efisiensi biaya transfer, setup likuiditas awal, dan kampanye promosi terintegrasi.",
     tiers: [
       {
         id: "tron-dasar",
         tierName: "Paket Dasar",
         price: "Rp 71.000.000",
         period: "/proyek",
-        summary:
-          "Token TRON (1 juta supply), likuiditas Rp 3 juta, medsos lengkap, web + domain, & listing.",
+        summary: "Fitur penting untuk membuat token dasar.",
         features: [
-          "Pembuatan token di jaringan TRON (TRC-20)",
+          "Pembuatan token di jaringan TRON",
           "Supply Koin 1 Juta",
           "Tambahkan Likuiditas Rp 3.000.000",
-          "Paket Media Sosial Lengkap",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "Listing Bursa Mitra",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
         ],
       },
       {
@@ -448,16 +366,17 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Standar",
         price: "Rp 125.000.000",
         period: "/proyek",
-        highlighted: true,
-        summary:
-          "Token TRON (5 juta supply), likuiditas Rp 5 juta, web + domain, & 3 postingan promosi.",
+        summary: "Fitur penting untuk membuat token standar.",
         features: [
-          "Pembuatan token di jaringan TRON (TRC-20)",
+          "Pembuatan token di jaringan TRON",
           "Supply Koin 5 Juta",
           "Tambahkan Likuiditas Rp 5.000.000",
-          "Paket Media Sosial Lengkap",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
           "Situs Web + Domain Gratis 1 Tahun",
-          "3 postingan promosi awal",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "3 postingan pertama untuk promosi",
         ],
       },
       {
@@ -465,15 +384,19 @@ export const NETWORK_PRICING: NetworkPricing[] = [
         tierName: "Paket Lanjutan",
         price: "Rp 169.000.000",
         period: "/proyek",
-        summary:
-          "Token TRON (10 juta supply), likuiditas Rp 11 juta, NusaDex, 10 promo, & X terverifikasi.",
+        summary: "Fitur penting untuk membuat token canggih.",
         features: [
-          "Pembuatan token di jaringan TRON (TRC-20)",
+          "Pembuatan token di jaringan TRON",
           "Supply Koin 10 Juta",
           "Tambahkan Likuiditas Rp 11.000.000",
-          "Integrasi & Listing NusaDex",
-          "10 postingan promosi awal",
-          "Akun X/Twitter Terverifikasi",
+          "Media Sosial (X/Twitter, Telegram, dan Instagram)",
+          "Situs Web + Domain Gratis 1 Tahun",
+          "Buku Manual",
+          "Buku Putih & Peta Jalan",
+          "Daftar Garuda Exchanger & Bursa Lainnya",
+          "10 postingan pertama untuk promosi",
+          "Pencatatan eksklusif di NusaDex dan Bursa lainnya",
+          "Media Sosial X Terverifikasi",
         ],
       },
     ],
@@ -487,8 +410,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initial: "I",
     role: "Backend Developer",
     category: "TEAM",
-    instagram: "https://instagram.com/iqbal",
-    linkedin: "https://linkedin.com/in/iqbal",
+    image: "/site/team/iqbal.png",
+    instagram: "https://www.instagram.com/iq_over",
+    linkedin: "https://www.linkedin.com/in/muhammad-iqbal-12779934a",
   },
   {
     id: "theo",
@@ -496,8 +420,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initial: "T",
     role: "Frontend Developer",
     category: "TEAM",
-    instagram: "https://instagram.com/theo",
-    linkedin: "https://linkedin.com/in/theo",
+    image: "/site/team/theo.png",
+    instagram: "https://www.instagram.com/theofilluz",
+    linkedin: "https://www.linkedin.com/in/theo-fillus-julianta-guritno-6a37b3298",
   },
   {
     id: "joko",
@@ -505,8 +430,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initial: "J",
     role: "Internship",
     category: "MAGANG",
-    instagram: "https://instagram.com/joko",
-    linkedin: "https://linkedin.com/in/joko",
+    image: "/site/team/joko.png",
+    instagram: "https://www.instagram.com/joko.kk/",
+    linkedin: "https://www.linkedin.com/in/mohamadjoko",
   },
   {
     id: "izza",
@@ -514,107 +440,199 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initial: "I",
     role: "Internship",
     category: "MAGANG",
-    instagram: "https://instagram.com/izza",
-    linkedin: "https://linkedin.com/in/izza",
+    image: "/site/team/izza.png",
+    instagram: "https://www.instagram.com/zaa.fn_",
+    linkedin: "https://www.linkedin.com/in/muhammad-izza-fakhrul-anam",
   },
   {
-    id: "rafi",
-    name: "Rafi",
-    initial: "R",
+    id: "zulfa",
+    name: "Zulfa",
+    initial: "Z",
     role: "Internship",
     category: "MAGANG",
-    instagram: "https://instagram.com/rafi",
-    linkedin: "https://linkedin.com/in/rafi",
-  },
-];
-
-export const ALUMNI_MEMBERS: AlumniMember[] = [
-  {
-    id: "raka-pratama",
-    name: "Raka Pratama",
-    initials: "RP",
-    cohort: "Angkatan 2025",
-    formerRole: "Ex-Frontend Developer",
-    currentRole: "Product Engineer",
-    instagram: "https://instagram.com/rakapratama",
-    linkedin: "https://linkedin.com/in/rakapratama",
+    image: "/site/team/zulfa.png",
+    instagram: "https://www.instagram.com/rm.zlfa",
+    linkedin: "https://www.linkedin.com/in/zulfa-ramadani-a47118276",
   },
   {
-    id: "dimas-saputra",
-    name: "Dimas Saputra",
-    initials: "DS",
-    cohort: "Angkatan 2025",
-    formerRole: "Ex-UI/UX & Web Intern",
-    currentRole: "Frontend Developer",
-    instagram: "https://instagram.com/dimassaputra",
-    linkedin: "https://linkedin.com/in/dimassaputra",
+    id: "jenny",
+    name: "Jenny",
+    initial: "J",
+    role: "Internship",
+    category: "MAGANG",
+    image: "/site/team/jenny.png",
+    instagram: "https://www.instagram.com/jennynrl_",
+    linkedin: "https://www.linkedin.com/in/jenny-nur-alfian-handayani-90ba1a290",
   },
   {
-    id: "fajar-nugroho",
-    name: "Fajar Nugroho",
-    initials: "FN",
-    cohort: "Angkatan 2026",
-    formerRole: "Ex-Backend & QA Intern",
-    currentRole: "Junior Backend Engineer",
-    instagram: "https://instagram.com/fajarnugroho",
-    linkedin: "https://linkedin.com/in/fajarnugroho",
+    id: "feni",
+    name: "Feni",
+    initial: "F",
+    role: "Internship",
+    category: "MAGANG",
+    image: "/site/team/feni.png",
+    instagram: "https://www.instagram.com/fenieldd",
+    linkedin: "https://www.linkedin.com/in/feni-eldiana-59237b2b5/",
   },
   {
-    id: "naufal-hakim",
-    name: "Naufal Hakim",
-    initials: "NH",
-    cohort: "Angkatan 2026",
-    formerRole: "Ex-Ecosystem Support Intern",
-    currentRole: "Web3 Operations Specialist",
-    instagram: "https://instagram.com/naufalhakim",
-    linkedin: "https://linkedin.com/in/naufalhakim",
+    id: "filfia",
+    name: "Filfia",
+    initial: "F",
+    role: "Internship",
+    category: "MAGANG",
+    image: "/site/team/filfia.png",
+    instagram: "https://www.instagram.com/filfia.an26_",
+    linkedin: "https://www.linkedin.com/in/filfia-antika-andriana-86b4a1319/",
+  },
+  {
+    id: "gita",
+    name: "Gita",
+    initial: "G",
+    role: "Internship",
+    category: "MAGANG",
+    image: "/site/team/gita.png",
+    instagram: "https://www.instagram.com/_gitakarisma/",
+    linkedin: "https://www.linkedin.com/in/gita-karisma-596777236",
+  },
+  {
+    id: "wulan",
+    name: "Wulan",
+    initial: "W",
+    role: "Internship",
+    category: "MAGANG",
+    image: "/site/team/wulan.png",
+    instagram: "https://www.instagram.com/putriwulannss",
+    linkedin: "https://www.linkedin.com/in/putriwulann",
   },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "koordinasi-proyek",
-    category: "KEGIATAN",
-    title: "Sesi Koordinasi & Arsitektur Proyek Token",
-    summary:
-      "Diskusi teknis dan perancangan struktur peluncuran proyek digital bersama tim.",
-    detail:
-      "Dokumentasi sesi koordinasi internal antara tim engineering dan product lead dalam memetakan spesifikasi smart contract, struktur tokenomics, serta jadwal deployment jaringan.",
-    tag: "#MudapediaActivity",
-    mediaLabel: "Slot Foto Dokumentasi Kegiatan Internal",
+    id: "keuntungan-investasi-crypto",
+    title: "Keuntungan Investasi Crypto",
+    image: "/site/gallery/keuntungan-investasi-crypto.webp",
+    href: "https://www.instagram.com/p/DPoQwQbkvjB/",
   },
   {
-    id: "update-instagram",
-    category: "INSTAGRAM",
-    title: "Update Ekosistem Multi-Jaringan di Instagram",
-    summary:
-      "Sorotan informasi layanan, pembaruan jaringan, dan publikasi resmi di kanal Instagram.",
-    detail:
-      "Publikasi berkala mengenai ketersediaan layanan jaringan Solana, SUI, Ethereum, BNB Chain, dan TRON serta informasi ekosistem mitra Mudapedia di kanal resmi Instagram.",
-    tag: "@mudapediadigital",
-    mediaLabel: "Slot Visual Publikasi Instagram",
+    id: "redesign-catmoggy",
+    title: "Re-Design Catmoggy",
+    image: "/site/gallery/redesign-catmoggy.webp",
+    href: "https://www.instagram.com/reel/DPdOKVRkRc7/",
   },
   {
-    id: "review-keamanan",
-    category: "KEGIATAN",
-    title: "Review Sistem, Keamanan & Kesiapan Rilis",
-    summary:
-      "Evaluasi kelengkapan aset proyek, dokumentasi, dan kesiapan operasional sebelum publikasi.",
-    detail:
-      "Proses pemeriksaan menyeluruh terhadap pengujian testnet, verifikasi explorer, kesiapan halaman web proyek, serta kelengkapan whitepaper sebelum serah terima kepada klien.",
-    tag: "#TechReview",
-    mediaLabel: "Slot Foto Sesi Tech Review",
+    id: "dompet-crypto",
+    title: "Dompet Crypto mirip sama apa ya?",
+    image: "/site/gallery/dompet-crypto.webp",
+    href: "https://www.instagram.com/p/DPWaPmJEgeC/",
   },
   {
-    id: "program-magang",
-    category: "INSTAGRAM",
-    title: "Dokumentasi Program Tim, Magang & Komunitas",
-    summary:
-      "Rangkuman aktivitas pembelajaran, kolaborasi tim/magang, dan agenda kegiatan perusahaan.",
-    detail:
-      "Sorotan program pembinaan talenta muda dan magang di PT Mudapedia Digital Indonesia, mencakup kolaborasi proyek Web3 dan pengembangan talenta digital di Banyuwangi.",
-    tag: "#MudapediaTeam",
-    mediaLabel: "Slot Foto Kolaborasi Tim & Magang",
+    id: "hari-batik-nasional",
+    title: "Memperingati Hari Batik Nasional",
+    image: "/site/gallery/hari-batik-nasional.webp",
+    href: "https://www.instagram.com/p/DPTCPQcEtPW/",
+  },
+  {
+    id: "hari-kesaktian-pancasila",
+    title: "Memperingati Hari Kesaktian Pancasila",
+    image: "/site/gallery/hari-kesaktian-pancasila.webp",
+    href: "https://www.instagram.com/p/DPQbfTcEtE9/",
+  },
+  {
+    id: "melek-finansial-digital",
+    title: "Melek Finansial Digital",
+    image: "/site/gallery/melek-finansial-digital.webp",
+    href: "https://www.instagram.com/p/DPLJFvaEhpf/",
+  },
+  {
+    id: "tren-blockchain",
+    title: "Tren Blockchain di Masa Depan",
+    image: "/site/gallery/tren-blockchain.webp",
+    href: "https://www.instagram.com/p/DPDhWvdEkMt/",
+  },
+  {
+    id: "hindari-di-web3",
+    title: "5 Hal yang Harus Kamu Hindari di Dunia Web3",
+    image: "/site/gallery/hindari-di-web3.webp",
+    href: "https://www.instagram.com/p/DOxSoiIEsc-/",
+  },
+  {
+    id: "tips-aman-investasi-crypto",
+    title: "5 Tips Aman Investasi Crypto",
+    image: "/site/gallery/tips-aman-investasi-crypto.webp",
+    href: "https://www.instagram.com/reel/DOnRIcaEtzq/",
+  },
+  {
+    id: "design-to-code",
+    title: "Proses Design To Code",
+    image: "/site/gallery/design-to-code.webp",
+    href: "https://www.instagram.com/reel/DOnRIcaEtzq/",
+  },
+  {
+    id: "blockchain-supply-chain",
+    title: "Blockchain di Supply Chain Bukan Cuma Crypto",
+    image: "/site/gallery/blockchain-supply-chain.webp",
+    href: "https://www.instagram.com/p/DOfCQhNEg7D/",
+  },
+  {
+    id: "maulid-nabi",
+    title: "Memperingati Maulid Nabi Muhammad SAW",
+    image: "/site/gallery/maulid-nabi.webp",
+    href: "https://www.instagram.com/p/DOM3w95EqXn/",
+  },
+  {
+    id: "lomba-agustusan",
+    title: "Dokumentasi Lomba Agustusan",
+    image: "/site/gallery/lomba-agustusan.webp",
+    href: "https://www.instagram.com/p/DODQS-qEl4K/",
+  },
+  {
+    id: "apa-itu-seo",
+    title: "Apa itu SEO (Search Engine Optimize)?",
+    image: "/site/gallery/apa-itu-seo.webp",
+    href: "https://www.instagram.com/p/DNxwj9A5Ltc/",
+  },
+  {
+    id: "hari-kemerdekaan",
+    title: "Hari Kemerdekaan Indonesia ke-80",
+    image: "/site/gallery/hari-kemerdekaan.webp",
+    href: "https://www.instagram.com/p/DNcPMtty0Jr/",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "apa-itu-mudapedia",
+    question: "Apa itu PT Mudapedia Digital Indonesia?",
+    answer:
+      "PT Mudapedia Digital Indonesia adalah perusahaan yang bergerak di bidang pengembangan teknologi dan digitalisasi. Kami menyediakan solusi inovatif untuk bisnis maupun individu, mulai dari pengembangan aplikasi, website, hingga strategi digital marketing.",
+  },
+  {
+    id: "layanan",
+    question: "Layanan apa saja yang ditawarkan?",
+    points: [
+      "Pengembangan Aplikasi Mobile: Android & iOS (native atau cross-platform).",
+      "Pengembangan Website: E-commerce, company profile, portofolio, dan lainnya.",
+      "Digital Marketing: SEO, SEM, Social Media Management, hingga Content Creation.",
+      "Konsultasi Digital: Analisis kebutuhan & strategi digitalisasi bisnis.",
+    ],
+  },
+  {
+    id: "cara-kerja",
+    question: "Bagaimana cara kerja sama dengan PT Mudapedia?",
+    answer:
+      "Proses kerja sama dimulai dengan konsultasi awal untuk memahami kebutuhan Anda. Tim kami kemudian menyusun proposal solusi lengkap dengan estimasi biaya dan waktu pengerjaan. Setelah ada kesepakatan, pengembangan dimulai dengan komunikasi intensif dan transparansi di setiap tahap proyek.",
+  },
+  {
+    id: "klien",
+    question: "Siapa saja klien yang bisa menggunakan layanan Mudapedia?",
+    answer:
+      "Layanan kami terbuka untuk berbagai jenis klien, mulai dari UMKM, perusahaan menengah, hingga korporasi besar. Kami juga melayani kebutuhan individu yang ingin mengembangkan produk digital.",
+  },
+  {
+    id: "kontak",
+    question: "Bagaimana cara menghubungi PT Mudapedia Digital Indonesia?",
+    answer:
+      "Anda dapat menghubungi kami melalui email, telepon, atau formulir kontak di website resmi. Tim kami siap membantu Anda mendapatkan solusi terbaik sesuai kebutuhan bisnis.",
   },
 ];
 
