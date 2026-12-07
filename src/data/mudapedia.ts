@@ -73,7 +73,7 @@ export const HERO = {
   title: "Kecepatan dalam Industri Web3, Blockchain, dan Kripto.",
   description:
     "Kami adalah perusahaan rintisan yang berada di jantung Web3, blockchain, dan kripto, tempat teknologi dan kreativitas berpadu. Tim kami membangun solusi inovatif yang membantu bisnis berkembang di dunia desentralisasi.",
-  image: "/site/hero-background.png",
+  image: "/site/hero-network.svg",
 };
 
 export const PARTNERS: Partner[] = [

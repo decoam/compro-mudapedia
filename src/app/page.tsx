@@ -6,6 +6,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { GallerySection } from "@/components/GallerySection";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import {
   ABOUT_VISION_MISSION,
   COMPANY_INFO,
@@ -22,17 +23,14 @@ export default function HomePage() {
 
       <main id="main-content" className="flex-1">
         <section className="relative isolate overflow-hidden border-b border-[#1F2D40]">
-          <img
-            src={HERO.image}
-            alt=""
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover opacity-30"
+          <HeroBackdrop src={HERO.image} />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#070B11] via-[#070B11]/70 to-[#070B11]/20"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#070B11]/70 via-[#070B11]/85 to-[#070B11]"
+            className="absolute inset-0 bg-gradient-to-t from-[#070B11] via-transparent to-transparent"
           />
 
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 lg:pb-24 lg:pt-24">
