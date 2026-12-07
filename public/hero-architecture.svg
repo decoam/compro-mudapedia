@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 460" width="540" height="460" fill="none">
+  <defs>
+    <linearGradient id="cyanEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="cardSurface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131D2B" />
+      <stop offset="100%" stop-color="#0D141F" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer structural frame -->
+  <rect x="16" y="16" width="508" height="428" rx="12" fill="#0D141F" stroke="#1F2D40" stroke-width="1.5" />
+
+  <!-- Corner ledger ticks -->
+  <path d="M16 36V16H36M504 16H524V36M16 424V444H36M504 444H524V424" stroke="#22D3EE" stroke-width="1.5" />
+
+  <!-- Header bar of schematic -->
+  <rect x="36" y="36" width="468" height="44" rx="8" fill="#131D2B" stroke="#1F2D40" stroke-width="1" />
+  <circle cx="58" cy="58" r="4" fill="#22D3EE" />
+  <text x="72" y="62" fill="#F3F6FA" font-family="monospace" font-size="12" font-weight="600" letter-spacing="0.06em">MUDAPEDIA // MULTI-CHAIN LAUNCH CORE</text>
+  <rect x="408" y="47" width="84" height="22" rx="4" fill="#070B11" stroke="#557091" stroke-width="1" />
+  <text x="450" y="62" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="600">5 NETWORKS</text>
+
+  <!-- Central hub block -->
+  <rect x="150" y="106" width="240" height="84" rx="10" fill="url(#cardSurface)" stroke="url(#cyanEdge)" stroke-width="1.5" />
+  <text x="270" y="136" text-anchor="middle" fill="#8B9BB0" font-family="monospace" font-size="11" letter-spacing="0.08em">01 // CORE INFRASTRUCTURE</text>
+  <text x="270" y="160" text-anchor="middle" fill="#F3F6FA" font-family="sans-serif" font-size="15" font-weight="700">Smart Contract &amp; Tokenomics</text>
+  <text x="270" y="178" text-anchor="middle" fill="#B4C0D0" font-family="monospace" font-size="11">Testnet Audit + Explorer Verify</text>
+
+  <!-- Connectors to mid layer -->
+  <path d="M210 190V218H135V240" stroke="#557091" stroke-width="1.5" />
+  <path d="M330 190V218H405V240" stroke="#557091" stroke-width="1.5" />
+  <circle cx="210" cy="190" r="3" fill="#22D3EE" />
+  <circle cx="330" cy="190" r="3" fill="#A78BFA" />
+
+  <!-- Mid layer blocks -->
+  <rect x="36" y="240" width="206" height="72" rx="8" fill="#131D2B" stroke="#1F2D40" stroke-width="1.2" />
+  <text x="52" y="264" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="600">02 // LIKUIDITAS &amp; LISTING</text>
+  <text x="52" y="286" fill="#F3F6FA" font-family="sans-serif" font-size="13" font-weight="600">Pool Awal &amp; Bursa</text>
+  <text x="52" y="302" fill="#8B9BB0" font-family="monospace" font-size="10.5">Garuda Exchanger / NusaDex</text>
+
+  <rect x="298" y="240" width="206" height="72" rx="8" fill="#131D2B" stroke="#1F2D40" stroke-width="1.2" />
+  <text x="314" y="264" fill="#A78BFA" font-family="monospace" font-size="11" font-weight="600">03 // EKOSISTEM &amp; WEB</text>
+  <text x="314" y="286" fill="#F3F6FA" font-family="sans-serif" font-size="13" font-weight="600">Web + Whitepaper</text>
+  <text x="314" y="302" fill="#8B9BB0" font-family="monospace" font-size="10.5">Domain 1 Thn + Kanal Komunitas</text>
+
+  <!-- Connectors to bottom 5 network nodes -->
+  <path d="M139 312V342M401 312V342M76 342H464" stroke="#557091" stroke-width="1.2" />
+  <path d="M76 342V362M173 342V362M270 342V362M367 342V362M464 342V362" stroke="#557091" stroke-width="1.2" />
+
+  <!-- 5 Network Nodes -->
+  <g font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="36" y="362" width="80" height="58" rx="8" fill="#070B11" stroke="#22D3EE" stroke-width="1.2" />
+    <text x="76" y="388" fill="#F3F6FA">SOLANA</text>
+    <text x="76" y="406" fill="#8B9BB0" font-size="9.5" font-weight="500">SPL Token</text>
+
+    <rect x="133" y="362" width="80" height="58" rx="8" fill="#070B11" stroke="#557091" stroke-width="1.2" />
+    <text x="173" y="388" fill="#F3F6FA">SUI</text>
+    <text x="173" y="406" fill="#8B9BB0" font-size="9.5" font-weight="500">Move Object</text>
+
+    <rect x="230" y="362" width="80" height="58" rx="8" fill="#070B11" stroke="#557091" stroke-width="1.2" />
+    <text x="270" y="388" fill="#F3F6FA">ETH</text>
+    <text x="270" y="406" fill="#8B9BB0" font-size="9.5" font-weight="500">ERC-20</text>
+
+    <rect x="327" y="362" width="80" height="58" rx="8" fill="#070B11" stroke="#557091" stroke-width="1.2" />
+    <text x="367" y="388" fill="#F3F6FA">BNB</text>
+    <text x="367" y="406" fill="#8B9BB0" font-size="9.5" font-weight="500">BEP-20</text>
+
+    <rect x="424" y="362" width="80" height="58" rx="8" fill="#070B11" stroke="#557091" stroke-width="1.2" />
+    <text x="464" y="388" fill="#F3F6FA">TRON</text>
+    <text x="464" y="406" fill="#8B9BB0" font-size="9.5" font-weight="500">TRC-20</text>
+  </g>
+</svg>
